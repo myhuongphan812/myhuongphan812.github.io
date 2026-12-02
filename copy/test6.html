@@ -34,7 +34,7 @@
   <h1>📝 Test Lại 6 Câu Sai — Tối Nay</h1>
   <div class="sub">Texas Life Insurance · Tối Thứ Ba 1/12/2026 · Cách hỏi MỚI · Bấm vào đáp án để kiểm tra ngay</div>
   <div class="bar"><div class="fill" id="fill"></div></div>
-  <div class="prog" id="prog">Câu 1 / 24</div>
+  <div class="prog" id="prog">Câu 1 / 6</div>
   <div class="card" id="card"></div>
 </div>
 <script>
@@ -73,7 +73,7 @@ function nextQ(){
   else {
     document.getElementById('fill').style.width = '100%';
     document.getElementById('prog').textContent = 'Hoàn thành!';
-    let h = '<div class="result">🏁 <b>Xong 6 câu!</b><br><span class="big">' + score + ' / 24</span> câu đúng</div>';
+    let h = '<div class="result">🏁 <b>Xong 6 câu!</b><br><span class="big">' + score + ' / 6</span> câu đúng</div>';
     if(wrong.length){ h += '<div class="wronglist">📌 <b>Các câu cần ôn lại (số gốc):</b> ' + wrong.join(', ') + '<br>Chụp màn hình kết quả này gửi cho Amy nhé chị 💛</div>'; }
     else { h += '<div class="wronglist">🌟 Đúng hết 6/6 — giỏi lắm chị! Chụp màn hình gửi Amy nhé 💛</div>'; }
     h += '<button class="next" style="display:block" onclick="location.reload()">↻ Làm lại từ đầu</button>';
