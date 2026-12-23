@@ -15,7 +15,7 @@ textarea{width:100%;min-height:110px;box-sizing:border-box;padding:14px;border:1
 button{margin-top:10px;background:#8a6a3b;color:#fff;border:none;padding:10px 22px;border-radius:999px;font-family:inherit;font-size:15px;cursor:pointer}
 .done{color:#4f7a3a;margin-left:12px;font-style:italic}
 footer{text-align:center;color:#9a8a72;font-size:13px;margin-top:8px}
-</style
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -23,7 +23,7 @@ footer{text-align:center;color:#9a8a72;font-size:13px;margin-top:8px}
 <p class="sub">Bấm nút Copy, rồi dán vào nơi cần dùng.</p>
 <div class="item">
 <div class="label">Nội dung cần copy</div>
-<textarea id="box1" readonly>Hãy mở Xưởng Phim V50 bản mới 1 Click trong Chrome cho Myhuong Phan xem Reel vừa dựng, báo địa chỉ đúng tiếng Việt.</textarea>
+<textarea id="box1" readonly>Xưởng V50 chưa mở được 127.0.0.1:5500, hãy khởi động lại đúng bản mới 1 Click, mở Chrome, kiểm tra Reel chạy, báo tiếng Việt.</textarea>
 <button onclick="copyBox('box1',this)">Copy</button><span class="done"></span>
 </div>
 <footer>Trang của Amy · myhuongphan812.github.io</footer>
@@ -34,8 +34,11 @@ var t=document.getElementById(id);
 t.select();
 t.setSelectionRange(0,t.value.length);
 function ok(){var s=btn.nextElementSibling;s.textContent='Đã copy ✓';setTimeout(function(){s.textContent='';},2500);}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(ok).catch(function(){document.execCommand('copy');ok();});}
-else{document.execCommand('copy');ok();}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(t.value).then(ok).catch(function(){document.execCommand('copy');ok();});
+}else{
+document.execCommand('copy');ok();
+}
 }
 </script>
 </body>
