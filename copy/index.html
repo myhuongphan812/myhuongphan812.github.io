@@ -5,41 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bảng Copy Của Amy</title>
 <style>
-body{font-family:Georgia,"Times New Roman",serif;background:#fdf6ee;color:#3a3226;margin:0;padding:24px 16px 48px}
-.wrap{max-width:760px;margin:0 auto;background:#fffaf3;border:1px solid #e8dcc8;border-radius:16px;padding:28px 24px;box-shadow:0 4px 20px rgba(120,90,40,.08)}
+body{font-family:Georgia,"Times New Roman",serif;background:#f7f3ea;color:#2b2118;margin:0;padding:28px 18px}
+.wrap{max-width:760px;margin:0 auto;background:#fffdf7;border:1px solid #e3d5bd;border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(80,60,30,.12)}
 h1{font-size:28px;margin:0 0 8px;color:#6b4f2a;text-align:center}
-.sub{text-align:center;color:#8a7a5f;margin:0 0 28px}
+.sub{text-align:center;color:#8a7a5f;margin:0 0 26px}
 .item{margin-bottom:28px}
 .label{font-weight:bold;color:#6b4f2a;margin-bottom:8px}
-textarea{width:100%;min-height:110px;box-sizing:border-box;padding:14px;border:1px solid #d9c9a8;border-radius:10px;background:#fffdf8;font-family:inherit;font-size:16px;line-height:1.6;color:#3a3226;resize:vertical}
-button{margin-top:10px;background:#8a6a3b;color:#fff;border:none;padding:10px 22px;border-radius:999px;font-family:inherit;font-size:15px;cursor:pointer}
+textarea{width:100%;min-height:110px;box-sizing:border-box;border:1px solid #d8c7a5;border-radius:12px;padding:14px;font-size:16px;line-height:1.55;background:#fff;resize:vertical}
+button{margin-top:10px;background:#8a6a3b;color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:16px;cursor:pointer}
 .done{color:#4f7a3a;margin-left:12px;font-style:italic}
-footer{text-align:center;color:#9a8a72;font-size:13px;margin-top:8px}
+footer{text-align:center;color:#9a8a72;font-size:14px;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>Bảng Copy Của Amy</h1>
-<p class="sub">Bấm nút Copy, rồi dán vào nơi cần dùng.</p>
+<p class="sub">Bấm nút Copy, rồi dán vào nơi cần gửi.</p>
 <div class="item">
 <div class="label">Nội dung cần copy</div>
-<textarea id="box1" readonly>Sửa tên Myhuong Phan trong video Xưởng V50: chữ tròn dễ thương tim hồng góc dưới trái trên player, bỏ khung, chữ viền đẹp giống Thầy, dựng lại, kiểm tra, báo tiếng Việt.</textarea>
-<button onclick="copyBox('box1',this)">Copy</button><span class="done"></span>
+<textarea id="box1" readonly>Đưa tên Myhuong Phan xuống sát góc dưới trái trên player trong Xưởng V50, không lưng chừng giữa hình, chữ tròn tim hồng, dựng lại, kiểm tra, báo tiếng Việt.</textarea>
+<button onclick="copyText('box1','done1')">Copy</button><span class="done" id="done1"></span>
 </div>
-<footer>Trang của Amy · myhuongphan812.github.io</footer>
+<footer>— Amy —</footer>
 </div>
 <script>
-function copyBox(id,btn){
-var t=document.getElementById(id);
-t.select();
-t.setSelectionRange(0,t.value.length);
-function ok(){var s=btn.nextElementSibling;s.textContent='Đã copy ✓';setTimeout(function(){s.textContent='';},2500);}
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(t.value).then(ok).catch(function(){document.execCommand('copy');ok();});
-}else{
-document.execCommand('copy');ok();
-}
-}
+async function copyText(id,doneId){const el=document.getElementById(id);el.select();el.setSelectionRange(0,99999);try{await navigator.clipboard.writeText(el.value);}catch(e){document.execCommand('copy');}const d=document.getElementById(doneId);d.textContent='Đã copy ✓';setTimeout(()=>d.textContent='',2500);}
 </script>
 </body>
 </html>
