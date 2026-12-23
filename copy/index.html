@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bảng Copy Của Amy</title>
 <style>
   body {
@@ -24,69 +24,59 @@
   }
   h1 {
     font-size: 28px;
-    text-align: center;
     margin: 0 0 8px;
     color: #6b4f2a;
+    text-align: center;
   }
   .sub {
     text-align: center;
     color: #8a7a5f;
-    font-style: italic;
-    margin: 0 0 32px;
-    font-size: 15px;
+    margin: 0 0 28px;
+    font-size: 16px;
   }
   .item {
     margin-bottom: 28px;
-    border-top: 1px solid #f0e6d2;
-    padding-top: 24px;
   }
   .label {
     font-weight: bold;
     color: #6b4f2a;
-    font-size: 16px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   textarea {
     width: 100%;
     box-sizing: border-box;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 16px;
+    font-family: inherit;
+    font-size: 15px;
     line-height: 1.6;
-    color: #3a2e22;
-    background: #fffdf7;
-    border: 1px solid #e0d2b5;
+    padding: 14px;
+    border: 1px solid #d9c9a8;
     border-radius: 10px;
-    padding: 14px 16px;
+    background: #fffaf0;
+    color: #3a2e22;
+    min-height: 120px;
     resize: vertical;
-    min-height: 110px;
-  }
-  textarea:focus {
-    outline: 2px solid #d9b878;
-    border-color: #d9b878;
   }
   .copy-btn {
     margin-top: 10px;
-    background: #b5894a;
+    background: #b98a44;
     color: #ffffff;
     border: none;
-    border-radius: 8px;
-    padding: 10px 22px;
+    padding: 10px 24px;
+    border-radius: 999px;
     font-family: inherit;
     font-size: 15px;
     cursor: pointer;
-    transition: background 0.2s;
   }
-  .copy-btn:hover {
-    background: #9a7139;
-  }
-  .copy-btn.copied {
-    background: #5f8a4d;
+  .copy-btn:hover { background: #a17636; }
+  .copied-msg {
+    margin-left: 12px;
+    color: #4a7c59;
+    font-size: 14px;
   }
   .note {
     text-align: center;
     color: #8a7a5f;
     font-size: 14px;
-    font-style: italic;
     margin-top: 8px;
   }
 </style>
@@ -94,41 +84,29 @@
 <body>
 <div class="wrap">
   <h1>Bảng Copy Của Amy</h1>
-  <p class="sub">Bấm nút Copy dưới mỗi ô, rồi dán vào nơi cần dùng.</p>
-
+  <p class="sub">Bấm nút Copy, rồi dán vào nơi cần dùng.</p>
   <div class="item">
-    <div class="label">COPY</div>
-    <textarea id="t1" readonly>Tôi là người mới không biết lập trình. Hãy giúp tôi tự động tải, cài đặt, Việt hóa dễ dùng và chạy 1 chạm ứng dụng Memos https://github.com/usememos/memos trên máy Windows của tôi theo cách đơn giản, an toàn nhất, đúng 6 quy tắc Thầy Tuấn: không cổng CDP 9222, không giả định ổ D/Admin, tạo KTCS_Apps trong Downloads thật, 3 ngăn core/custom/DU_LIEU_RIENG, tự dò cổng trống, tạo MO_UNG_DUNG_1_CHAM.bat và TAT_UNG_DUNG_AN_TOAN.bat, tự chạy thử báo tiếng Việt, không chạm mật khẩu/cookie.</textarea>
-    <button class="copy-btn" onclick="copyText('t1', this)">📋 Copy</button>
+    <div class="label">Nội dung cần copy</div>
+    <textarea id="t1" readonly>Hãy tạo cho tôi XƯỞNG PHIM REELS AI STUDIO riêng của Myhuong Phan trên Windows, giao diện tiếng Việt dễ dùng, 5 bước: 1 AI săn chủ đề & JSON, 2 xuất PNG & tạo lô, 3 Auto Google Flow, 4 ghép video loop, 5 chat AI & nhật ký tự học. Dùng Agnes Video Generator https://github.com/j-reach/agnes-video-generator làm lõi dựng phim. Đúng 6 quy tắc Thầy Tuấn: không cổng CDP 9222, không giả định ổ D/Admin, tạo KTCS_Apps trong Downloads thật, 3 ngăn core/custom/DU_LIEU_RIENG, tự dò cổng trống, MO_UNG_DUNG_1_CHAM.bat và TAT_UNG_DUNG_AN_TOAN.bat, tự chạy thử báo tiếng Việt, không chạm mật khẩu/cookie. Nội dung phim của riêng tôi, không copy ai.</textarea>
+    <button class="copy-btn" data-target="t1">Copy</button><span class="copied-msg"></span>
   </div>
-
-  <p class="note">— Trang này chỉ để copy nhanh, không chứa thông tin riêng tư. —</p>
+  <p class="note">Trang riêng của Amy — chỉ để copy cho tiện.</p>
 </div>
-
 <script>
-function copyText(id, btn) {
-  var ta = document.getElementById(id);
-  ta.select();
-  ta.setSelectionRange(0, 99999);
-  function done() {
-    var old = btn.textContent;
-    btn.textContent = '✓ Đã copy!';
-    btn.classList.add('copied');
-    setTimeout(function() {
-      btn.textContent = old;
-      btn.classList.remove('copied');
-    }, 1800);
-  }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(ta.value).then(done).catch(function() {
-      document.execCommand('copy');
-      done();
-    });
-  } else {
-    document.execCommand('copy');
-    done();
-  }
-}
+document.querySelectorAll('.copy-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var t = document.getElementById(btn.getAttribute('data-target'));
+    var msg = btn.nextElementSibling;
+    function done() { msg.textContent = 'Đã copy ✓'; setTimeout(function () { msg.textContent = ''; }, 2000); }
+    t.select();
+    t.setSelectionRange(0, 99999);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t.value).then(done).catch(function () { document.execCommand('copy'); done(); });
+    } else {
+      document.execCommand('copy'); done();
+    }
+  });
+});
 </script>
 </body>
 </html>
