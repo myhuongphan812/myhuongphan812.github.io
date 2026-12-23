@@ -5,31 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bảng Copy Của Amy</title>
 <style>
-body{font-family:Georgia,"Times New Roman",serif;background:#fdf8f0;color:#3a2e22;margin:0;padding:40px 20px;line-height:1.6}
-.wrap{max-width:760px;margin:0 auto;background:#ffffff;border:1px solid #e8dcc8;border-radius:16px;padding:40px 36px;box-shadow:0 4px 18px rgba(120,90,40,.08)}
+body{font-family:Georgia,"Times New Roman",serif;background:#fdf8f0;color:#3d2e1f;margin:0;padding:32px 16px}
+.wrap{max-width:760px;margin:0 auto;background:#fffdf8;border:1px solid #e8dcc3;border-radius:16px;padding:36px 32px;box-shadow:0 4px 24px rgba(120,90,40,.08)}
 h1{font-size:28px;margin:0 0 8px;color:#6b4f2a;text-align:center}
-.sub{text-align:center;color:#8a7a5f;margin:0 0 28px;font-size:16px}
+.sub{text-align:center;color:#8a7a5f;margin:0 0 32px;font-size:15px}
 .item{margin-bottom:28px}
-.label{font-weight:bold;color:#6b4f2a;margin-bottom:8px;font-size:17px}
-textarea{width:100%;min-height:110px;box-sizing:border-box;padding:14px;border:1px solid #d9c9a8;border-radius:10px;background:#fffdf7;font-family:inherit;font-size:15px;line-height:1.5;color:#3a2e22;resize:vertical}
-button{margin-top:10px;background:#8a6a3b;color:#fff;border:none;border-radius:999px;padding:9px 22px;font-family:inherit;font-size:15px;cursor:pointer}
-.done{color:#4f7a3a;margin-left:12px;font-style:italic}
-footer{text-align:center;color:#9a8a72;font-size:14px;margin-top:28px}
+.label{font-weight:bold;color:#6b4f2a;margin-bottom:8px;font-size:16px}
+textarea{width:100%;min-height:110px;box-sizing:border-box;border:1px solid #e0d2b0;border-radius:10px;padding:14px;font-size:16px;font-family:inherit;background:#fff;color:#3d2e1f;resize:vertical}
+button{margin-top:10px;background:#8a6a3b;color:#fff;border:none;border-radius:999px;padding:10px 28px;font-size:16px;cursor:pointer;font-family:inherit}
+.done{color:#4f7a3a;margin-left:12px;font-size:15px}
+footer{text-align:center;color:#9a8a72;font-size:13px;margin-top:8px}
 </style
 </head>
 <body>
 <div class="wrap">
 <h1>Bảng Copy Của Amy</h1>
-<p class="sub">Bấm nút Copy, rồi dán vào nơi cần.</p>
+<p class="sub">Bấm nút Copy, rồi dán vào nơi cần gửi.</p>
 <div class="item">
 <div class="label">Nội dung cần copy</div>
-<textarea id="t1" readonly>Hãy liệt kê Videos 269.77GB theo thư mục nặng nhất, đề xuất sao lưu Google Drive hay USB, chưa xóa gì, báo tiếng Việt.</textarea>
-<button onclick="copyText('t1',this)">Copy</button><span class="done"></span>
+<textarea id="box1" readonly>Hãy quét Videos tìm clip trùng nội dung 100%, liệt kê tiết kiệm được bao nhiêu GB, chưa xóa gì, báo tiếng Việt.</textarea>
+<button onclick="copyBox('box1',this)">Copy</button><span class="done"></span>
 </div>
-<footer>Trang riêng của Amy — mở mọi lúc, trên mọi máy.</footer>
+<footer>Trang của Amy · myhuongphan812.github.io/copy</footer>
 </div>
 <script>
-function copyText(id,btn){var t=document.getElementById(id);t.select();t.setSelectionRange(0,99999);navigator.clipboard.writeText(t.value).then(function(){var m=btn.nextElementSibling;m.textContent="Đã chép ✓";setTimeout(function(){m.textContent="";},2000);});}
+function copyBox(id,btn){var t=document.getElementById(id);t.select();t.setSelectionRange(0,99999);navigator.clipboard.writeText(t.value).then(function(){btn.nextElementSibling.textContent='Đã copy ✓';});}
 </script>
 </body>
 </html>
