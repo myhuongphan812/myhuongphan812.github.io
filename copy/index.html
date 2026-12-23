@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bảng Copy Của Amy</title>
 <style>
   body {
@@ -24,81 +24,111 @@
   }
   h1 {
     font-size: 28px;
-    margin: 0 0 8px 0;
-    color: #5b4636;
+    text-align: center;
+    margin: 0 0 8px;
+    color: #6b4f2a;
   }
   .sub {
-    color: #8a7a63;
-    margin: 0 0 32px 0;
+    text-align: center;
+    color: #8a7a5f;
+    font-style: italic;
+    margin: 0 0 32px;
     font-size: 15px;
   }
   .item {
-    margin-bottom: 32px;
+    margin-bottom: 28px;
+    border-top: 1px solid #f0e6d2;
+    padding-top: 24px;
   }
-  .item label {
-    display: block;
+  .label {
     font-weight: bold;
+    color: #6b4f2a;
     font-size: 16px;
-    margin-bottom: 8px;
-    color: #5b4636;
+    margin-bottom: 10px;
   }
-  .item textarea {
+  textarea {
     width: 100%;
     box-sizing: border-box;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.6;
     color: #3a2e22;
-    background: #fdfaf5;
-    border: 1px solid #e8dcc8;
+    background: #fffdf7;
+    border: 1px solid #e0d2b5;
     border-radius: 10px;
     padding: 14px 16px;
     resize: vertical;
+    min-height: 110px;
   }
-  .footer {
-    margin-top: 12px;
-    font-size: 13px;
-    color: #a08b74;
+  textarea:focus {
+    outline: 2px solid #d9b878;
+    border-color: #d9b878;
+  }
+  .copy-btn {
+    margin-top: 10px;
+    background: #b5894a;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .copy-btn:hover {
+    background: #9a7139;
+  }
+  .copy-btn.copied {
+    background: #5f8a4d;
+  }
+  .note {
     text-align: center;
+    color: #8a7a5f;
+    font-size: 14px;
+    font-style: italic;
+    margin-top: 8px;
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🌿 Bảng Copy Của Amy</h1>
-  <p class="sub">Nhấn vào ô để chọn toàn bộ, rồi copy (Ctrl + C / Cmd + C) để dùng.</p>
+  <h1>Bảng Copy Của Amy</h1>
+  <p class="sub">Bấm nút Copy dưới mỗi ô, rồi dán vào nơi cần dùng.</p>
 
   <div class="item">
-    <label>1) TÊN TRANG</label>
-    <textarea readonly rows="2" onclick="this.select()">Chạm Vào Khoảng Trời Riêng</textarea>
+    <div class="label">COPY</div>
+    <textarea id="t1" readonly>Tôi là người mới không biết lập trình. Hãy giúp tôi tự động tải, cài đặt, Việt hóa dễ dùng và chạy 1 chạm ứng dụng Memos https://github.com/usememos/memos trên máy Windows của tôi theo cách đơn giản, an toàn nhất, đúng 6 quy tắc Thầy Tuấn: không cổng CDP 9222, không giả định ổ D/Admin, tạo KTCS_Apps trong Downloads thật, 3 ngăn core/custom/DU_LIEU_RIENG, tự dò cổng trống, tạo MO_UNG_DUNG_1_CHAM.bat và TAT_UNG_DUNG_AN_TOAN.bat, tự chạy thử báo tiếng Việt, không chạm mật khẩu/cookie.</textarea>
+    <button class="copy-btn" onclick="copyText('t1', this)">📋 Copy</button>
   </div>
 
-  <div class="item">
-    <label>2) BIO</label>
-    <textarea readonly rows="3" onclick="this.select()">Góc trời riêng của mình — thơ, suy nghĩ buổi sáng, và những phút thật yên. 💛</textarea>
-  </div>
-
-  <div class="item">
-    <label>3) GIỚI THIỆU</label>
-    <textarea readonly rows="6" onclick="this.select()">Đây là khoảng trời riêng của mình — nơi mình để lại những bài thơ, những suy nghĩ buổi sáng và những phút thật yên.
-
-Cảm ơn bạn đã ghé. 💛
-
-— Myhuong Phan</textarea>
-  </div>
-
-  <div class="item">
-    <label>4) BÀI CHÀO GHIM ĐẦU TRANG</label>
-    <textarea readonly rows="8" onclick="this.select()">🌅 Chào bạn, mừng bạn ghé vào khoảng trời riêng của mình.
-
-Trang này là góc nhỏ thật yên của mình — để thơ, để suy nghĩ buổi sáng, để những lời nhẹ nhàng chữa lành.
-
-Ngồi lại đây với mình một chút nhé. 💛
-
-— Myhuong Phan</textarea>
-  </div>
-
-  <p class="footer">Bảng copy dùng nhanh — Amy 💛</p>
+  <p class="note">— Trang này chỉ để copy nhanh, không chứa thông tin riêng tư. —</p>
 </div>
+
+<script>
+function copyText(id, btn) {
+  var ta = document.getElementById(id);
+  ta.select();
+  ta.setSelectionRange(0, 99999);
+  function done() {
+    var old = btn.textContent;
+    btn.textContent = '✓ Đã copy!';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.textContent = old;
+      btn.classList.remove('copied');
+    }, 1800);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(done).catch(function() {
+      document.execCommand('copy');
+      done();
+    });
+  } else {
+    document.execCommand('copy');
+    done();
+  }
+}
+</script>
 </body>
 </html>
